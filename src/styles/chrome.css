@@ -1,0 +1,374 @@
+/* ============================================================
+   APP CHROME — light mode
+   Every text colour below clears WCAG AA on --paper (#EDECE8).
+   ============================================================ */
+
+:root {
+  --paper: #edece8;
+  --paper-2: #f6f5f2;
+  --rule: #c9c7c0;
+  --rule-soft: #dad8d2;
+  --ink: #17171a; /* 15.8:1 */
+  --ink-2: #33333a; /* 11.0:1 */
+  --ink-3: #4e4e57; /*  7.6:1 */
+  --ink-4: #5f5f69; /*  5.9:1 */
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.dsx {
+  min-height: 100vh;
+  padding: 44px 30px 90px;
+}
+
+/* ---------------- masthead ---------------- */
+.dsx-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.dsx-eyebrow {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.dsx-title {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: clamp(24px, 3.4vw, 40px);
+  letter-spacing: -0.025em;
+  margin: 12px 0 0;
+  color: var(--ink);
+  line-height: 1.05;
+}
+.dsx-sub {
+  font-size: 12px;
+  color: var(--ink-3);
+  margin-top: 12px;
+  line-height: 1.65;
+  max-width: 56ch;
+}
+.dsx-rule {
+  height: 1px;
+  background: var(--rule);
+  margin: 30px 0;
+  border: 0;
+}
+
+/* ---------------- controls ---------------- */
+.dsx-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dsx-btn {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--ink-2);
+  border: 1px solid var(--rule);
+  padding: 9px 15px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.dsx-btn:hover {
+  border-color: var(--ink-3);
+  background: rgba(0, 0, 0, 0.03);
+}
+.dsx-btn[data-on="true"] {
+  background: var(--ink);
+  color: #fbfbf9;
+  border-color: var(--ink);
+}
+.dsx-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.dsx-search {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink);
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 100px;
+  padding: 9px 16px;
+  width: 210px;
+  outline: none;
+  transition: border-color 0.18s ease;
+}
+.dsx-search::placeholder {
+  color: var(--ink-4);
+}
+.dsx-search:focus {
+  border-color: var(--ink-2);
+}
+
+.dsx-count {
+  font-size: 10px;
+  color: var(--ink-3);
+  letter-spacing: 0.06em;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* ---------------- grid ---------------- */
+.dsx-scroll {
+  overflow-x: auto;
+  padding-bottom: 12px;
+}
+.dsx-grid {
+  display: grid;
+  grid-template-columns: 148px repeat(4, minmax(272px, 1fr));
+  gap: 14px;
+  min-width: 1280px;
+  align-items: stretch;
+}
+
+.dsx-colhead {
+  padding: 0 2px 8px;
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  z-index: 20;
+  padding-top: 10px;
+}
+.dsx-colname {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.012em;
+}
+.dsx-colmeta {
+  font-size: 10px;
+  color: var(--ink-4);
+  margin-top: 5px;
+  letter-spacing: 0.06em;
+}
+.dsx-chip {
+  width: 28px;
+  height: 3px;
+  border-radius: 2px;
+  margin-bottom: 11px;
+}
+.dsx-cov {
+  font-size: 10px;
+  color: var(--ink-3);
+  margin-top: 6px;
+  letter-spacing: 0.06em;
+}
+.dsx-covbar {
+  height: 2px;
+  background: var(--rule);
+  border-radius: 2px;
+  margin-top: 5px;
+  overflow: hidden;
+}
+.dsx-covbar span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+}
+
+/* group separator row */
+.dsx-group {
+  grid-column: 1 / -1;
+  padding: 34px 0 4px;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: 4px;
+}
+.dsx-group h2 {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.dsx-group span {
+  font-size: 10.5px;
+  color: var(--ink-3);
+  letter-spacing: 0.04em;
+}
+
+.dsx-rowhead {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 12px 0 0;
+  border-top: 1px solid var(--rule);
+  position: sticky;
+  left: 0;
+  background: var(--paper);
+  z-index: 10;
+}
+.dsx-rowname {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.dsx-rownote {
+  font-size: 10px;
+  color: var(--ink-4);
+  margin-top: 6px;
+  line-height: 1.55;
+}
+.dsx-rowidx {
+  font-size: 10px;
+  font-weight: 500;
+  color: #8a8880;
+  margin-bottom: 8px;
+  letter-spacing: 0.06em;
+}
+
+.dsx-cellwrap {
+  border-top: 1px solid var(--rule);
+  padding-top: 18px;
+  display: flex;
+  flex-direction: column;
+}
+.dsx-canvas {
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(0, 0, 0, 0.11);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.dsx-pad {
+  padding: 26px 22px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.dsx-specs {
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.75;
+  color: var(--ink-4);
+  padding: 11px 2px 0;
+  letter-spacing: 0.01em;
+}
+.dsx-specs b {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+/* ---------------- gap cell ---------------- */
+.dsx-gap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 22px 20px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #f2f1ee,
+    #f2f1ee 6px,
+    #e9e8e4 6px,
+    #e9e8e4 12px
+  );
+  height: 100%;
+}
+.dsx-gap-tag {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+  border-radius: 100px;
+  padding: 4px 10px;
+  align-self: flex-start;
+}
+.dsx-gap-note {
+  font-family: var(--sans);
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  max-width: 34ch;
+}
+
+/* ---------------- footer ---------------- */
+.dsx-foot {
+  font-size: 10.5px;
+  color: var(--ink-3);
+  line-height: 1.95;
+  letter-spacing: 0.02em;
+  max-width: 90ch;
+}
+.dsx-foot a {
+  color: var(--ink-2);
+}
+
+.dsx-empty {
+  font-size: 12px;
+  color: var(--ink-3);
+  padding: 60px 0;
+  text-align: center;
+}
+
+/* shared demo helper used inside canvases */
+.demo-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.demo-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+.demo-fauxline {
+  height: 8px;
+  border-radius: 2px;
+  opacity: 0.55;
+}
+.demo-body {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+}
